@@ -1,0 +1,439 @@
+/* ========================================
+   PAGE D'ACCUEIL - styles propres à index.html
+   (le reste est dans css/base.css)
+   Charger après base.css.
+   ======================================== */
+
+/* ========================================
+   VIDÉO D'ACCUEIL
+   ======================================== */
+
+.hero-video {
+    position: relative;
+    height: clamp(260px, 42.5vw, 640px);
+    background: var(--color-accent); /* visible tant que la vidéo n'est pas là */
+    overflow: hidden;
+}
+
+.hero-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sound-btn {
+    position: absolute;
+    top: clamp(10px, 1.2vw, 18px);
+    right: 2.1vw;
+    z-index: 2;
+    width: clamp(38px, 3.4vw, 48px);
+    aspect-ratio: 1;
+    padding: 0;
+    display: block;
+    background: none;
+    border: 0;
+}
+
+/* Vos deux boutons : un seul visible selon l'état du son */
+.sound-btn img { display: block; width: 100%; height: 100%; }
+
+.sound-btn[aria-pressed="false"] .sound-icon--on,
+.sound-btn[aria-pressed="true"] .sound-icon--off { display: none; }
+
+/* Secours si vos fichiers SVG ne sont pas encore dans images/ */
+.sound-fallback { display: none; }
+
+.sound-btn.use-fallback {
+    display: grid;
+    place-items: center;
+    color: #fff;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.sound-btn.use-fallback img { display: none; }
+
+.sound-btn.use-fallback .sound-fallback {
+    display: block;
+    width: 52%;
+    height: 52%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sound-btn.use-fallback[aria-pressed="true"] { background: #fff; color: var(--color-accent); }
+
+/* ========================================
+   TITRE "Hello, je suis Basile, ton prochain ..."
+   ======================================== */
+
+.intro {
+    padding: clamp(4.5rem, 13vw, 12rem) var(--page-pad) clamp(4rem, 9vw, 8.5rem);
+}
+
+.intro-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.3em;
+    font-size: clamp(1.6rem, 3.5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--color-accent);
+    text-align: center;
+}
+
+.intro-job {
+    display: flex;
+    align-items: center;
+    column-gap: 0.3em;
+}
+
+.intro-name {
+    font-family: var(--font-signature);
+    font-weight: 400;
+    font-size: 1.55em;
+    letter-spacing: 0;
+    line-height: 1;
+    color: #fff;
+}
+
+/* Roue des métiers : précédent (haut) / actuel / suivant (bas) */
+.role-wheel {
+    position: relative;
+    display: block;
+    height: 1.1em;
+    min-width: 9em; /* remplacé par la largeur exacte via JS */
+    text-align: left;
+}
+
+.role {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    opacity: 0;
+    transform-origin: left center;
+    transform: translateY(calc(var(--o, 0) * 1.05em)) scale(0.8);
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease;
+}
+
+.role.is-near { opacity: 0.3; }
+
+.role.is-current {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ========================================
+   EN GROS, JE FAIS ÇA
+   ======================================== */
+
+.works { margin-top: clamp(5rem, 9vw, 9rem); }
+
+.works h2 {
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+    text-align: center;
+    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--color-accent);
+}
+
+.marquee {
+    --work-h: clamp(120px, 17.6vw, 270px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.3vw;
+    overflow: hidden;
+}
+
+.marquee-row {
+    display: flex;
+    width: max-content;
+    animation: slide 70s linear infinite;
+}
+
+.marquee-row--1 { margin-left: -9vw; }
+.marquee-row--2 { margin-left: -14vw; animation-direction: reverse; }
+
+@keyframes slide {
+    to { transform: translateX(-50%); }
+}
+
+.work {
+    flex: none;
+    height: var(--work-h);
+    width: calc(var(--work-h) * var(--r, 1.5));
+    margin-right: 1.4vw; /* margin (pas gap) pour une boucle parfaitement continue */
+    overflow: hidden;
+    background: var(--card-gray);
+    border-radius: clamp(16px, 2.2vw, 32px);
+}
+
+.work img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.works-cta {
+    margin-top: clamp(1.5rem, 2.2vw, 2.5rem);
+    text-align: center;
+}
+
+.works-note {
+    display: block;
+    width: max-content;
+    margin: 0.9rem auto 0;
+    translate: clamp(3rem, 7vw, 7.5rem) 0;
+    rotate: -4deg;
+    font-size: clamp(0.75rem, 0.95vw, 0.95rem);
+    color: #fff;
+}
+
+/* ========================================
+   QUI SUIS-JE ? (reprise de l'ancien portfolio)
+   Titre + bouton CV, grand rectangle arrondi avec photo ronde et texte rouge.
+   Images : images/profile2.jpg, images/flower_banner3.png (fond), images/BP_CV.pdf
+   ======================================== */
+
+.about-section {
+    padding: 3rem 0;
+    margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.about-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem; /* espace entre le titre et le bouton CV, s'il est affiché */
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.about-title {
+    margin-bottom: 0;
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    text-align: center;
+    color: var(--color-accent);
+}
+
+/* Bouton CV : bordure plus épaisse en bas à droite (effet relief) */
+.cv-btn {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 0.7rem 3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    color: var(--color-accent);
+    background-color: transparent;
+    border-style: solid;
+    border-color: var(--color-accent);
+    border-width: 2px 5px 5px 2px;
+    border-radius: 9999px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cv-btn:hover {
+    border-width: 2px;
+    transform: translate(2px, 2px);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.about-content {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 3rem;
+    padding: 2rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 800px;
+    box-sizing: border-box;
+}
+
+/* Image de fond assombrie derrière le texte (facultative) */
+.about-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('../images/flower_banner3.png');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.15);
+}
+
+.about-image { flex-shrink: 0; }
+
+.about-image img {
+    width: 250px;
+    height: 250px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-accent);
+}
+
+.about-text {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.about-text p {
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+.about-text strong {
+    font-weight: 900;
+    color: var(--color-accent);
+}
+
+/* ========================================
+   BANDEAU DES LOGICIELS (logos qui défilent)
+   Les logos viennent de images/logo_softwares/ : liste à modifier dans js/home.js (SOFTWARES)
+   ======================================== */
+
+.software-band {
+    margin-top: -2rem;
+    overflow: hidden;
+    background-color: var(--color-bg);
+}
+
+.software-band__viewport {
+    position: relative;
+    overflow: hidden;
+    width: 50%;
+    max-width: calc(60% - 6rem);
+    margin-inline: auto;
+}
+
+/* Dégradés noirs sur les bords */
+.software-band__viewport::before,
+.software-band__viewport::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.software-band__viewport::before { left: 0; background: linear-gradient(to right, var(--color-bg), transparent); }
+.software-band__viewport::after { right: 0; background: linear-gradient(to left, var(--color-bg), transparent); }
+
+.software-band__track {
+    display: flex;
+    gap: 0.2rem;
+    will-change: transform;
+}
+
+.software-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    height: 100px;
+}
+
+.software-item img {
+    max-height: 50px;
+    max-width: 70px;
+    object-fit: contain;
+    opacity: 0.6;
+    filter: saturate(1) sepia(5%);
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.software-item:hover img { opacity: 1; }
+
+/* Si le fichier du logo manque, on affiche le nom du logiciel */
+.software-item__name {
+    max-width: 90px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--color-accent);
+    opacity: 0.6;
+}
+
+/* ========================================
+   RESPONSIVE (accueil)
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .about-header { margin-bottom: 2rem; }
+
+    .about-title { font-size: 3rem; }
+
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+        padding: 3rem;
+        border-radius: 80px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-video { height: clamp(220px, 56vw, 420px); }
+}
+
+@media (max-width: 768px) {
+    .about-title { font-size: 2rem; }
+
+    .software-band__viewport {
+        width: 90%;
+        max-width: calc(100% - 1rem);
+    }
+
+    .software-band__viewport::before,
+    .software-band__viewport::after { width: 100px; }
+
+    .software-item { min-width: 80px; height: 80px; }
+}
+
+@media (max-width: 700px) {
+    /* Ligne 1 : "Hello, je suis Basile," / Ligne 2 : "ton prochain [métier]" */
+    .intro-title {
+        flex-direction: column;
+        row-gap: 1.1em; /* laisse la place aux métiers estompés entre les 2 lignes */
+        font-size: 5.6vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-title { font-size: 1.5rem; }
+    .about-image img { width: 180px; height: 180px; }
+    .about-text p { font-size: 0.75rem; }
+}
+
+@media (max-width: 350px) {
+    .about-image img { width: 140px; height: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role { transition: none; }
+    .marquee-row { animation: none; }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Basile Pistono (ArrowBAZ) : Art Director, photographe, graphiste, motion designer, sound designer et music producer.">
+    <title>ArrowBAZ - Basile Pistono</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Babylonica&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/BAZ_logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home" data-root="">
+
+    <!-- Header : généré par js/layout.js -->
+    <div data-include="header"></div>
+
+    <main>
+
+        <!-- ============ VIDÉO D'ACCUEIL ============ -->
+        <section class="hero-video" aria-label="Vidéo de présentation">
+            <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg">
+                <source src="videos/hero.mp4" type="video/mp4">
+            </video>
+            <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Activer le son">
+                <img class="sound-icon sound-icon--off" src="images/sound-off.svg" alt="">
+                <img class="sound-icon sound-icon--on" src="images/sound-on.svg" alt="">
+                <svg class="sound-fallback" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+                    <path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- ============ TITRE ============ -->
+        <section class="intro">
+            <h1 class="intro-title">
+                <span class="intro-hello" data-i18n="home.hello">Hello, je suis <span class="intro-name">Basile</span>,</span>
+                <span class="intro-job">
+                    <span class="intro-next" data-i18n="home.next">votre prochain</span>
+                    <span class="role-wheel" id="role-wheel"></span>
+                </span>
+            </h1>
+        </section>
+
+        <!-- ============ UNE VISION UNIQUE ============ -->
+        <section class="band" id="services" aria-labelledby="vision-title">
+            <span class="star-badge star-badge--top" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z"/></svg>
+            </span>
+
+            <h2 id="vision-title" data-i18n="home.band.title">*flash* Ce que je vous propose !</h2>
+            <p data-i18n="home.band.text">Je vais faire court : ici c'est l'endroit qu'il vous faut si vous cherchez quelqu'un pour faire votre DA ou la décliner. Pro des réseaux, je vous propose des visuels, confectionnés avec audace et originalité, créés, filmés, montés ou animés toujours avec une vision unique.
+            N'hésitez pas à voir ça de plus près ;)</p>
+            <a class="btn btn--dark" href="services.html" data-i18n="home.band.button">Découvrez mes services</a>
+
+            <span class="star-badge star-badge--bottom" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z"/></svg>
+            </span>
+        </section>
+
+        <!-- ============ EN GROS, JE FAIS ÇA ============ -->
+        <section class="works" aria-labelledby="works-title">
+            <h2 id="works-title" data-i18n="home.works.title">Du concret ? En voilà :</h2>
+
+            <div class="marquee">
+                <div class="marquee-row marquee-row--1" data-marquee></div>
+                <div class="marquee-row marquee-row--2" data-marquee></div>
+            </div>
+
+            <div class="works-cta">
+                <a class="btn" href="projets.html" data-i18n="home.works.button">Voir tous mes projets</a>
+                <span class="works-note" data-i18n="home.works.note">Pour les curieux !</span>
+            </div>
+        </section>
+
+        <!-- ============ QUI SUIS-JE ? ============ -->
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-header">
+                    <h2 class="about-title" id="about-title" data-i18n="about.title">Qui suis-je ?</h2>
+                    <!-- <a href="images/BP_CV.pdf" class="cv-btn" target="_blank" rel="noopener" data-i18n="about.cv">Mon CV</a> -->
+                </div>
+
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="images/profile2.jpg" alt="Basile Pistono">
+                    </div>
+
+                    <div class="about-text">
+                        <p data-i18n="about.p1">Yo! Moi c'est <strong>Basile Pistono</strong> (<strong>ArrowBAZ</strong> pour les intimes).</p>
+                        <p data-i18n="about.p2">Depuis plus de 10 ans, je baigne dans la <strong>musique électronique</strong> et je me suis lancé dans la <strong>création sur ordinateur (MAO)</strong>.</p>
+                        <p data-i18n="about.p3">En parallèle, j'ai toujours aimé immortaliser le moment grâce à la <strong>photo</strong> ou le <strong>montage vidéo</strong>.</p>
+                        <p data-i18n="about.p4">J'ai aussi rapidement développé une passion pour <strong>la création graphique</strong> (en commençant par les album cover) avant de me lancer dans le <strong>motion design</strong>.</p>
+                        <p data-i18n="about.p5">J'ai pu me professionnaliser grâce à des études dans le <strong>multimédia (BUT MMI)</strong> en alternance chez <strong>Camby</strong>, et j’ai pu approfondir mes compétences et travailler sur des projets variés : événements, artistes, festivals.</p>
+                        <p data-i18n="about.p6">En bref, <strong>grand mordu de création numérique</strong> qui n'attend que de vous rencontrer ;)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BANDEAU DES LOGICIELS ============ -->
+        <!-- Les logos sont générés par js/home.js depuis le CMS (admin.html, onglet Logiciels) -->
+        <section class="software-band" aria-label="Logiciels utilisés">
+            <div class="software-band__viewport">
+                <div class="software-band__track" id="software-track"></div>
+            </div>
+        </section>
+
+        <!-- Bandeau "Une idée ? Un projet ?" : généré par js/layout.js -->
+        <div data-include="contact-band"></div>
+
+    </main>
+
+    <!-- Footer : généré par js/layout.js -->
+    <div data-include="footer"></div>
+
+    <script src="js/content.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

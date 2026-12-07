@@ -1,0 +1,645 @@
+/* ========================================
+   BASE COMMUNE - ArrowBAZ
+   Chargée sur TOUTES les pages :
+   couleurs, typographie, boutons, header, footer, bandeaux rouges,
+   étoiles, pointeur personnalisé, bouton retour en haut.
+   Les styles propres à une page vont dans son propre fichier
+   (home.css, projets.css, projet.css...).
+   ======================================== */
+
+:root {
+    /* Couleurs (Style Guide) */
+    --color-bg: #000000;
+    --color-text: #FFFFFF;
+    --color-accent: #EB2323;
+
+    /* Typographie */
+    --font-display: 'Epilogue', sans-serif;
+    --font-signature: 'Babylonica', cursive;
+
+    /* Mise en page */
+    --header-h: clamp(56px, 7.2vw, 104px);
+    --page-pad: 3.8vw;
+    --card-gray: #B1B1B1;
+    --btn-shadow-x: 6px;
+    --btn-shadow-y: 5px;
+
+    /* Espace entre le bandeau contact et le trait du footer */
+    --before-footer: clamp(5rem, 7.5vw, 8rem);
+
+    /* Colore un logo SVG noir (ou de n'importe quelle couleur) en #EB2323 */
+    --logo-filter: brightness(0) saturate(100%) invert(25%) sepia(95%) saturate(3500%) hue-rotate(345deg) brightness(95%) contrast(95%);
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* remplacé par le scroll fluide de js/site.js quand il est actif */
+    scroll-padding-top: var(--header-h);
+}
+
+body {
+    padding-top: var(--header-h); /* le header est fixe */
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -0.06em; /* -6 % partout (Style Guide) */
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Focus clavier visible partout */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   POINTEUR PERSONNALISÉ
+   Les deux images sont déclarées dans js/layout.js (réglage CONFIG) :
+   images/cursor.svg (normal) et images/cursor-pointer.svg (sur liens et boutons).
+   PNG ou SVG. Quelle que soit la taille de vos fichiers, ils sont
+   affichés dans un carré de --cursor-size maximum.
+   Si l'image normale est absente, le pointeur du navigateur est conservé.
+   ======================================== */
+
+:root {
+    --cursor-size: 28px;     /* taille maximale du pointeur (largeur et hauteur) */
+    --cursor-hotspot-x: 0;   /* point actif : 0 = bord gauche, 0.5 = centre, 1 = bord droit */
+    --cursor-hotspot-y: 0;   /* 0 = haut, 0.5 = milieu, 1 = bas */
+    /* Point actif du pointeur de lien : son CENTRE (c'est une cible).
+       Le clic se fait au centre et la rotation tourne autour de ce point. */
+    --cursor-link-hotspot-x: 0.5;
+    --cursor-link-hotspot-y: 0.5;
+    --cursor-spin-speed: 2s; /* durée d'un tour complet du pointeur de lien */
+    --cursor-anim: 0.28s;    /* durée du passage d'un pointeur à l'autre */
+    --cursor-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Recolorer le pointeur : si votre SVG est noir (invisible sur le fond noir),
+       mettez  --cursor-filter: var(--logo-filter);  pour le passer en rouge #EB2323 */
+    --cursor-filter: none;
+}
+
+/* On masque le pointeur natif seulement quand le nôtre est prêt (souris uniquement) */
+html.has-custom-cursor,
+html.has-custom-cursor * { cursor: none !important; }
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+}
+
+.cursor.is-visible { opacity: 1; }
+
+.cursor__img {
+    position: absolute;
+    left: calc(var(--cursor-hotspot-x) * var(--cursor-size) * -1);
+    top: calc(var(--cursor-hotspot-y) * var(--cursor-size) * -1);
+    width: var(--cursor-size);
+    height: var(--cursor-size);
+    /* annule "img { max-width: 100% }" de la base (plus haut) : le conteneur .cursor fait 0 px de large,
+       l'image était donc écrasée à 0 px */
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    /* rotation et zoom pivotent autour du point actif : le "bout" ne bouge pas */
+    transform-origin: calc(var(--cursor-hotspot-x) * 100%) calc(var(--cursor-hotspot-y) * 100%);
+    transition: transform var(--cursor-anim) var(--cursor-ease), opacity var(--cursor-anim) var(--cursor-ease);
+    filter: var(--cursor-filter);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Diagnostic : ouvrez index.html#cursor-debug
+   point vert = position exacte de la souris, cadre vert = zone occupée par l'image */
+html.cursor-debug .cursor::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0f0;
+}
+
+html.cursor-debug .cursor__img {
+    outline: 1px dashed #0f0;
+    background: rgba(0, 255, 0, 0.18);
+}
+
+/* Passage normal -> lien : fondu + zoom + petite rotation (croisés) */
+.cursor__img--default { opacity: 1; transform: none; }
+.cursor__img--link {
+    opacity: 0;
+    transform: scale(0.5) rotate(-25deg);
+    left: calc(var(--cursor-link-hotspot-x) * var(--cursor-size) * -1);
+    top: calc(var(--cursor-link-hotspot-y) * var(--cursor-size) * -1);
+    transform-origin: calc(var(--cursor-link-hotspot-x) * 100%) calc(var(--cursor-link-hotspot-y) * 100%);
+    /* rotation permanente (propriété "rotate", qui s'ajoute à la transition ci-dessous) */
+    animation: cursor-spin var(--cursor-spin-speed) linear infinite;
+}
+
+@keyframes cursor-spin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+.cursor.is-link .cursor__img--default { opacity: 0; transform: scale(0.5) rotate(25deg); }
+.cursor.is-link .cursor__img--link { opacity: 1; transform: none; }
+
+/* ========================================
+   BOUTON (style du Style Guide : contour + ombre pleine décalée)
+   ======================================== */
+
+.btn {
+    --c: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-width: clamp(11rem, 17.5vw, 17rem);
+    padding: 0.8em 1.8em;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 1.15vw, 1.1rem);
+    letter-spacing: -0.06em;
+    color: var(--c);
+    background: transparent;
+    border: 2px solid var(--c);
+    border-radius: 999px;
+    box-shadow: var(--btn-shadow-x) var(--btn-shadow-y) 0 var(--c);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translate(3px, 2px);
+    box-shadow: calc(var(--btn-shadow-x) - 3px) calc(var(--btn-shadow-y) - 2px) 0 var(--c);
+}
+
+.btn:active {
+    transform: translate(5px, 4px);
+    box-shadow: 1px 1px 0 var(--c);
+}
+
+.btn--dark { --c: #000; }
+
+/* Fond noir plein : lisible sur les cartes grises (ex. "Voir plus de projets") */
+.btn--black { background-color: var(--color-bg); }
+
+.btn--sm {
+    --btn-shadow-x: 4px;
+    --btn-shadow-y: 4px;
+    min-width: clamp(8.5rem, 10.5vw, 10.5rem);
+    padding: 0.55em 1.2em;
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
+    font-weight: 700;
+}
+
+.btn svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    padding: 0 1.5vw;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-accent);
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+}
+
+.brand img {
+    height: clamp(26px, 2.8vw, 40px);
+    width: auto;
+    filter: var(--logo-filter);
+}
+
+.brand--mobile { display: none; }
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.2rem, 1.6vw, 1.6rem);
+    list-style: none;
+}
+
+.nav-list a:not(.brand) {
+    --nav-ease: cubic-bezier(0.4, 0, 0.2, 1); /* courbe douce, sans rebond */
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 0.45em 0.95em;
+    color: var(--color-accent);
+    font-size: clamp(0.85rem, 1.25vw, 1.15rem);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s var(--nav-ease);
+}
+
+/* La boule rouge derrière le mot */
+.nav-list a:not(.brand)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--color-accent);
+    transform: scale(0);
+    transition: transform 0.4s var(--nav-ease);
+}
+
+.nav-list a:not(.brand):focus-visible { color: #000; transition-delay: 0.06s; }
+.nav-list a:not(.brand):focus-visible::before { transform: scale(1); }
+
+@media (hover: hover) {
+    .nav-list a:not(.brand):hover { color: #000; transition-delay: 0.06s; }
+    .nav-list a:not(.brand):hover::before { transform: scale(1); }
+}
+
+.header-tools {
+    position: absolute;
+    right: 1.5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* Sélecteur de langue : pilule blanche + pastille noire qui glisse */
+.lang-toggle {
+    --tg-w: clamp(88px, 7.6vw, 112px);
+    --tg-h: clamp(32px, 2.8vw, 40px);
+    --tg-pad: 3px;
+    --tg-knob: calc(var(--tg-h) - 2 * var(--tg-pad));
+    --tg-travel: calc(var(--tg-w) - var(--tg-h));
+    --tg-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+    position: relative;
+    flex: none;
+    display: block;
+    width: var(--tg-w);
+    height: var(--tg-h);
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    color: #000;
+    border-radius: 999px;
+    font-size: clamp(0.68rem, 0.9vw, 0.88rem);
+    font-weight: 500;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Tout le bouton est la zone cliquable : les enfants ne captent jamais le clic */
+.lang-toggle > * { pointer-events: none; }
+
+.lang-toggle__knob {
+    position: absolute;
+    top: var(--tg-pad);
+    left: var(--tg-pad);
+    width: var(--tg-knob);
+    height: var(--tg-knob);
+    background: #000;
+    border-radius: 50%;
+    transform: translateX(var(--tg-travel)); /* Français : pastille à droite */
+    transition: transform 0.45s var(--tg-ease);
+}
+
+.lang-toggle__label {
+    position: absolute;
+    top: 0;
+    left: var(--tg-pad);
+    width: var(--tg-travel);
+    height: 100%;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+    transition: transform 0.45s var(--tg-ease), opacity 0.3s ease;
+}
+
+.lang-toggle__label--fr { opacity: 1; }
+.lang-toggle__label--en { opacity: 0; }
+
+/* English : la pastille glisse à gauche, le texte glisse à droite */
+.lang-toggle.is-en .lang-toggle__knob { transform: translateX(0); }
+
+.lang-toggle.is-en .lang-toggle__label { transform: translateX(var(--tg-knob)); }
+.lang-toggle.is-en .lang-toggle__label--fr { opacity: 0; }
+.lang-toggle.is-en .lang-toggle__label--en { opacity: 1; }
+
+.burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-accent);
+    place-items: center;
+}
+
+.burger svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+
+/* ========================================
+   SÉPARATEURS ÉTOILE
+   ======================================== */
+
+.star-badge {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    width: clamp(56px, 5.5vw, 80px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    background: #000;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+}
+
+.star-badge svg { width: 46%; fill: var(--color-accent); will-change: transform; } /* tourne au scroll (js/site.js) */
+
+.star-badge--top { top: 0; }
+.star-badge--bottom { top: 100%; }
+
+.star-badge--static {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+}
+
+/* ========================================
+   BANDEAU ROUGE (.band) : "Une vision unique", "Une idée ? Un projet ?"...
+   ======================================== */
+
+.band {
+    /* --p (0 -> 1) est piloté par le scroll (js/site.js) :
+       0 = carte arrondie avec marges, 1 = bandeau pleine largeur */
+    --p: 0;
+    --band-radius: clamp(20px, 2.2vw, 32px);
+    position: relative;
+    margin: 0 calc(var(--page-pad) * (1 - var(--p)));
+    padding: clamp(4rem, 9vw, 8rem) 1.5rem;
+    border-radius: calc(var(--band-radius) * (1 - var(--p)));
+    background: var(--color-accent);
+    color: #000;
+    text-align: center;
+}
+
+.band h2 {
+    font-size: clamp(1.9rem, 3.1vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.band p {
+    max-width: 44rem;
+    margin: 1.2em auto 1.8em;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+/* Variante compacte (bandeau contact) : même carte, moins haute */
+.band--compact {
+    margin-top: clamp(4.5rem, 7vw, 7rem);
+    padding-block: clamp(3rem, 6.5vw, 6rem);
+}
+
+.band--compact p {
+    max-width: 56rem;
+    margin: 0.8em auto 1.6em;
+    font-weight: 600;
+}
+
+/* ========================================
+   TITRE DE PAGE (.page-title) : gros titre rouge + sous-titre facultatif
+   Utilisation :
+   <section class="page-title">
+     <h1 data-i18n="ma.cle">Mes projets</h1>
+     <p class="page-title__sub" data-i18n="ma.cle.sub">Sous-titre facultatif</p>
+   </section>
+   ======================================== */
+
+.page-title {
+    padding: clamp(2.5rem, 6.4vw, 7rem) var(--page-pad) clamp(3rem, 9vw, 9.5rem);
+    text-align: center;
+}
+
+.page-title h1 {
+    font-size: clamp(3rem, 8.7vw, 9.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--color-accent);
+}
+
+.page-title__sub {
+    margin-top: 0.6rem;
+    font-size: clamp(0.85rem, 1.6vw, 1.5rem);
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.site-footer {
+    width: min(70vw, 1000px);
+    margin: var(--before-footer) auto 0;
+    padding-top: clamp(1.2rem, 2.2vw, 2.2rem);
+    border-top: 1.5px solid var(--color-accent);
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 0 clamp(1rem, 2vw, 2rem);
+}
+
+.footer-brand img { height: clamp(30px, 3.2vw, 46px); width: auto; filter: var(--logo-filter); }
+
+.footer-links {
+    margin-top: 1.6rem;
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+}
+
+.footer-links a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+
+.footer-social {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0.9rem 1rem;
+}
+
+.footer-copy {
+    margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding-bottom: 3rem;
+    text-align: center;
+    font-size: clamp(0.65rem, 0.8vw, 0.8rem);
+    font-weight: 400;
+    color: rgba(235, 35, 35, 0.6); /* rouge assombri : 1 = plein, 0 = invisible */
+}
+
+/* ========================================
+   BOUTON RETOUR EN HAUT (#scroll-top, ajouté par js/layout.js)
+   ======================================== */
+
+#scroll-top {
+    position: fixed;
+    right: 2vw;
+    bottom: 2vw;
+    z-index: 99;
+    width: clamp(44px, 3.4vw, 52px);
+    height: clamp(44px, 3.4vw, 52px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--color-accent);
+    background: transparent;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--color-accent);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scroll-top:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+}
+
+#scroll-top svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ========================================
+   RESPONSIVE (commun)
+   ======================================== */
+
+@media (max-width: 900px) {
+    .site-header { justify-content: space-between; padding: 0 1rem; }
+
+    .brand--mobile { display: inline-flex; }
+    .nav-brand { display: none; }
+
+    .header-tools { position: static; transform: none; }
+    .burger { display: grid; }
+
+    .site-nav {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        padding: 1.5rem 1rem 2rem;
+        background: #000;
+        border-top: 1px solid var(--color-accent);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .site-header.nav-open .site-nav { visibility: visible; opacity: 1; transform: none; }
+
+    .nav-list { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .nav-list a:not(.brand) { font-size: 1.3rem; }
+
+    .lang-toggle { --tg-w: 104px; --tg-h: 40px; font-size: 0.8rem; }
+
+    .footer-grid { flex-direction: column; align-items: center; text-align: center; }
+    .footer-links { justify-items: center; }
+    .footer-social { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 22rem; }
+    .site-footer { width: 88vw; }
+}
+
+@media (max-width: 520px) {
+    .band { padding-inline: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .site-nav, .nav-list a::before, .lang-toggle__knob, .lang-toggle__label,
+    .cursor, .cursor__img { transition: none; }
+    .cursor__img--link { animation: none; }
+}

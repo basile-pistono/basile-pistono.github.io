@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!--
+        MODÈLE DE NOUVELLE PAGE
+        1. Copiez ce fichier (ex. services.html) et remplacez les textes marqués "À CHANGER".
+        2. Header, footer, bandeau contact, pointeur, scroll fluide, étoiles qui tournent
+           et bandeaux qui s'élargissent sont automatiques : rien à ajouter.
+        3. Page dans un sous-dossier (ex. projets/mon-projet.html) ? Mettez data-root="../"
+           sur <body> et ajoutez ../ devant chaque chemin css/, js/, images/.
+        4. Traduction : ajoutez data-i18n="ma.cle" sur un texte, puis écrivez sa version anglaise
+           sous la même clé dans js/i18n.js (voir le README).
+        5. Styles propres à la page : créez css/ma-page.css et ajoutez son <link> sous base.css.
+           Script propre à la page : créez js/ma-page.js et ajoutez son <script> en dernier.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="À CHANGER : description de la page (affichée dans Google)">
+    <title>À CHANGER - ArrowBAZ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Babylonica&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/BAZ_logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/base.css">
+    <!-- <link rel="stylesheet" href="css/ma-page.css"> -->
+</head>
+<body data-page="ma-page" data-root="">
+
+    <div data-include="header"></div>
+
+    <main>
+
+        <!-- Titre de page : gros titre rouge + sous-titre facultatif -->
+        <section class="page-title">
+            <h1>Titre</h1> <!-- À CHANGER -->
+            <p class="page-title__sub">Sous-titre facultatif</p>
+        </section>
+
+        <!-- Contenu de la page -->
+        <section class="container">
+            <p>À CHANGER : le contenu de votre page.</p>
+        </section>
+
+        <!-- Bandeau rouge qui s'élargit au scroll (classe "band") : exemple à copier ou supprimer
+        <section class="band">
+            <span class="star-badge star-badge--top" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z"/></svg></span>
+            <h2>Titre</h2>
+            <p>Texte du bandeau.</p>
+            <a class="btn btn--dark" href="#">Bouton</a>
+            <span class="star-badge star-badge--bottom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z"/></svg></span>
+        </section>
+        -->
+
+        <div data-include="contact-band"></div>
+
+    </main>
+
+    <div data-include="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/site.js"></script>
+    <!-- <script src="js/ma-page.js"></script> -->
+</body>
+</html>

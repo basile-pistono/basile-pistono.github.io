@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un projet d'ArrowBAZ - Basile Pistono.">
+    <title>Projet - ArrowBAZ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Babylonica&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/BAZ_logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/projet.css">
+</head>
+<!-- Page unique pour TOUS les projets : projet.html?id=identifiant-du-projet
+     Elle se remplit à partir du contenu géré dans le CMS (admin.html). -->
+<body data-page="projets" data-root="">
+
+    <!-- Header : généré par js/layout.js -->
+    <div data-include="header"></div>
+
+    <main>
+        <!-- Contenu du projet : généré par js/projet.js -->
+        <div id="project-root"></div>
+
+        <!-- Bandeau "Une idée ? Un projet ?" : généré par js/layout.js -->
+        <div data-include="contact-band"></div>
+    </main>
+
+    <!-- Footer : généré par js/layout.js -->
+    <div data-include="footer"></div>
+
+    <script src="js/content.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/projet.js"></script>
+</body>
+</html>

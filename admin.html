@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration - ArrowBAZ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/BAZ_logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<!-- PAGE D'ADMINISTRATION (CMS) : non référencée, non liée depuis le site.
+     Elle modifie un brouillon enregistré dans CE navigateur, puis exporte un pack (ZIP)
+     à décompresser dans le dossier du site. Voir le README, section « Gérer le contenu ». -->
+<body>
+
+    <header class="cms-top">
+        <div class="cms-brand">
+            <img src="images/BAZ_logo.svg" alt="BAZ" onerror="this.replaceWith(document.createTextNode('BAZ'))">
+            <span>Administration</span>
+        </div>
+
+        <div class="cms-status" id="cms-status" role="status" aria-live="polite"></div>
+
+        <label class="cms-optimize" title="Réduit automatiquement le poids des photos ajoutées (recommandé)">
+            <input type="checkbox" id="cms-optimize" checked>
+            <span>Optimiser les images</span>
+        </label>
+
+        <button class="cms-btn cms-btn--primary" type="button" data-goto="publish">Publier…</button>
+    </header>
+
+    <div class="cms-layout">
+        <nav class="cms-nav" id="cms-nav" aria-label="Sections">
+            <button type="button" data-tab="projects">Projets</button>
+            <button type="button" data-tab="featured">Projets à la une</button>
+            <button type="button" data-tab="roles">Métiers</button>
+            <button type="button" data-tab="softwares">Logiciels</button>
+            <button type="button" data-tab="publish">Publier</button>
+        </nav>
+
+        <main class="cms-main" id="cms-main"></main>
+    </div>
+
+    <div class="cms-toast" id="cms-toast" role="status" aria-live="polite"></div>
+
+    <script src="js/content.js"></script>
+    <script src="js/cms-core.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mes projets : graphisme, motion design et VFX, vidéo, photo et musique par ArrowBAZ - Basile Pistono.">
+    <title data-i18n="projets.meta.title">Mes projets - ArrowBAZ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Babylonica&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/BAZ_logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/projets.css">
+</head>
+<body data-page="projets" data-root="">
+
+    <!-- Header : généré par js/layout.js -->
+    <div data-include="header"></div>
+
+    <main>
+
+        <!-- ============ TITRE DE PAGE ============ -->
+        <section class="page-title">
+            <h1 data-i18n="projets.title">Mes projets</h1>
+        </section>
+
+        <!-- ============ FILTRES + GRILLE ============ -->
+        <section class="projects">
+            <div class="filters">
+                <button class="filter-btn active" type="button" data-category="all" data-i18n="filter.all">Tout</button>
+                <button class="filter-btn" type="button" data-category="graphic-design" data-i18n="filter.graphic">Graphisme</button>
+                <button class="filter-btn" type="button" data-category="motion-design" data-i18n="filter.motion">Motion Design · VFX</button>
+                <button class="filter-btn" type="button" data-category="video" data-i18n="filter.video">Video</button>
+                <button class="filter-btn" type="button" data-category="photo" data-i18n="filter.photo">Photo</button>
+                <button class="filter-btn" type="button" data-category="music" data-i18n="filter.music">Musique/son</button>
+            </div>
+
+            <!-- Cartes générées par js/projets.js depuis le contenu du CMS (admin.html) -->
+            <div id="projects-grid"></div>
+        </section>
+
+        <!-- Bandeau "Une idée ? Un projet ?" : généré par js/layout.js -->
+        <div data-include="contact-band"></div>
+
+    </main>
+
+    <!-- Footer : généré par js/layout.js -->
+    <div data-include="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/projets.js"></script>
+</body>
+</html>
