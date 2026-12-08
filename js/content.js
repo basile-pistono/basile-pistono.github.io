@@ -298,9 +298,8 @@ const SITE_CONTENT = {
       "credits": [],
       "media": [
         {
-          "type": "image",
-          "src": "images/projects/hyperlapse-italie/hyperlapse-italie-2k25-v3-bis.gif",
-          "alt": "hyperlapse gif"
+          "type": "video",
+          "url": "https://youtube.com/shorts/tYpN6gAztf8"
         }
       ],
       "description": "En voyage en Italie, j’ai voulu améliorer ma technique des hyperlapse et proposer une vidéo de voyage originale pour les réseaux sociaux. Vidéo dans un cadre moins professionnel mais réellement challengeante.",
@@ -316,7 +315,7 @@ const SITE_CONTENT = {
         "label": "Video (instagram)",
         "url": "https://www.instagram.com/p/DNq2Jb6N8aw/"
       },
-      "thumbnail": "images/projects/hyperlapse-italie/miniature.gif",
+      "thumbnail": "images/projects/hyperlapse-italie/miniature.webp",
       "hidden": false
     },
     {
