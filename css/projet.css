@@ -80,6 +80,31 @@
 
 .project-media-link { text-align: center; }
 
+.project-video { display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* Lien de secours sous chaque vidéo YouTube / Vimeo */
+.video-source { text-align: center; font-size: clamp(0.8rem, 1vw, 0.9rem); }
+.video-source a { opacity: 0.7; text-decoration: underline; text-underline-offset: 0.2em; }
+.video-source a:hover { opacity: 1; color: var(--color-accent); }
+
+/* Aperçu local (page ouverte par double-clic) : miniature YouTube + bouton */
+.video-embed--local { background: #111; }
+.video-embed--local img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4); }
+
+.video-embed__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.video-embed__overlay p { max-width: 34rem; font-size: clamp(0.75rem, 1vw, 0.9rem); line-height: 1.3; opacity: 0.85; }
+
 .project-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
