@@ -39,14 +39,24 @@
 
     /* ---------- Vidéos : YouTube, Vimeo ou fichier ---------- */
 
+    // Reconnaît : youtube.com/watch?v=, youtu.be/, /shorts/, /embed/, /live/, youtube-nocookie.com,
+    // et même un code <iframe> collé tel quel. Renvoie aussi l'adresse "regarder sur ..." (repli).
+    const YOUTUBE = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s"']*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/i;
+    const VIMEO = /vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d+)/i;
+
     const videoEmbed = url => {
         const u = String(url == null ? '' : url).trim();
         let m;
-        if ((m = u.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i))) {
-            return { kind: 'iframe', provider: 'YouTube', src: 'https://www.youtube-nocookie.com/embed/' + m[1] };
+        if ((m = u.match(YOUTUBE))) {
+            return {
+                kind: 'iframe', provider: 'YouTube', id: m[1],
+                src: 'https://www.youtube-nocookie.com/embed/' + m[1],
+                watch: 'https://www.youtube.com/watch?v=' + m[1],
+                thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg'
+            };
         }
-        if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i))) {
-            return { kind: 'iframe', provider: 'Vimeo', src: 'https://player.vimeo.com/video/' + m[1] };
+        if ((m = u.match(VIMEO))) {
+            return { kind: 'iframe', provider: 'Vimeo', id: m[1], src: 'https://player.vimeo.com/video/' + m[1], watch: 'https://vimeo.com/' + m[1], thumb: '' };
         }
         if (/\.(mp4|webm|ogg)(\?[^#]*)?(#.*)?$/i.test(u) && safeUrl(u)) {
             return { kind: 'video', provider: 'Fichier', src: u };

@@ -28,9 +28,22 @@
                 return href ? `<p class="project-media-link"><a class="btn" href="${E(href)}" target="_blank" rel="noopener">${E(t('projet.video', 'Voir la vidéo'))}</a></p>` : '';
             }
             if (video.kind === 'iframe') {
-                return `<div class="video-embed"><iframe src="${E(video.src)}" title="${E(project.title)} - ${E(video.provider)}" loading="lazy" ` +
+                const label = t('projet.watch', 'Regarder sur') + ' ' + video.provider;
+                const external = `<a href="${E(video.watch)}" target="_blank" rel="noopener">`;
+
+                // Page ouverte par double-clic (file://) : aucun "Referer" n'est envoyé, donc YouTube refuse la lecture
+                // intégrée (erreur 153). On affiche l'aperçu + un bouton qui ouvre la vidéo sur YouTube.
+                if (ctx.isFile && video.provider === 'YouTube') {
+                    return `<div class="project-video"><div class="video-embed video-embed--local">` +
+                        `<img src="${E(video.thumb)}" alt="" loading="lazy" onerror="this.remove()">` +
+                        `<div class="video-embed__overlay"><a class="btn" href="${E(video.watch)}" target="_blank" rel="noopener">${E(label)} ↗</a>` +
+                        `<p>${E(t('projet.localnote', 'Aperçu en local : YouTube ne lit pas les vidéos intégrées quand la page est ouverte par double-clic (erreur 153). Elle fonctionnera sur le site en ligne ou via un serveur local.'))}</p></div></div></div>`;
+                }
+
+                return `<div class="project-video"><div class="video-embed"><iframe src="${E(video.src)}" title="${E(project.title)} - ${E(video.provider)}" loading="lazy" ` +
                     `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen ` +
-                    `referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+                    `referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
+                    `<p class="video-source">${external}${E(label)} ↗</a></p></div>`;
             }
             return `<div class="video-embed"><video src="${E(video.src)}" controls preload="metadata" playsinline></video></div>`;
         }
@@ -144,6 +157,7 @@
     const data = window.SiteData;
     const ctx = {
         data,
+        isFile: window.location.protocol === 'file:',
         t: (key, fallback) => (window.I18N ? window.I18N.t(key, fallback) : fallback),
         pick: (fr, en) => data.pick(fr, en)
     };

@@ -84,29 +84,22 @@ const SITE_CONTENT = {
       ],
       "media": [
         {
-          "type": "image",
-          "src": "images/projects/pub-nothing/pub-nothing.jpg",
-          "alt": ""
-        },
-        {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=17TjpBbCpk8"
+          "url": "https://youtube.com/shorts/-xfQ1_B3ezI"
         }
       ],
-      "description": "Nous avons eu comme projet vidéo de créer une pub pour l’objet de notre choix. Avec Esteban et Florian, nous avons décidé de mettre en avant les Nothing Ear. Nous avons choisi d’utiliser plein de techniques originales et ingénieuses et de rythmer la vidéo grâce à une musique récente de UKG. Le but étaient de montrer que les écouteurs peuvent être utilisés de partout, toute la journée (confort, polyvalence). Le tout en gardant l’esprit de nothing.",
-      "description_en": "For our video project, we were tasked with creating an advertisement for a product of our choice. Together with Esteban and Florian, we decided to showcase the Nothing Ear earbuds. We opted to use a variety of original and ingenious techniques, setting the pace of the video to a contemporary UKG track. The goal was to demonstrate that these earbuds can be used anywhere, all day long—highlighting their comfort and versatility—all while staying true to the \"Nothing\" brand ethos.",
+      "description": "En voyage en Italie, j’ai voulu améliorer ma technique des hyperlapse et proposer une vidéo de voyage originale pour les réseaux sociaux. Vidéo dans un cadre moins professionnel mais réellement challengeante.",
+      "description_en": "While traveling in Italy, I wanted to improve my hyperlapse technique and create an original travel video for social media—a project that, while less formal in its setting, proved to be a genuine challenge.",
       "tech": {
         "softwares": [
           "premiere-pro",
           "after-effects"
         ],
-        "hardware": [
-          "Sony A7II"
-        ]
+        "hardware": []
       },
       "link": {
-        "label": "→ Youtube",
-        "url": "https://youtube.com/shorts/-xfQ1_B3ezI?feature=share"
+        "label": "Video (instagram)",
+        "url": "https://www.instagram.com/p/DNq2Jb6N8aw/"
       },
       "thumbnail": "images/projects/pub-nothing/miniature.jpg",
       "hidden": false
