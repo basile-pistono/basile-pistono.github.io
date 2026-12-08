@@ -117,9 +117,8 @@ const SITE_CONTENT = {
       "credits": [],
       "media": [
         {
-          "type": "image",
-          "src": "images/projects/beige-bloop/beige-bloop.gif",
-          "alt": "gif Beige Loop"
+          "type": "video",
+          "url": "https://youtube.com/shorts/cXvFpUf2FWA?feature=share"
         }
       ],
       "description": "Projet étudiant où on a eu un thème très abstrait et une liberté presque entière pour y répondre en vidéo. J’ai choisi d’expérimenter une technique vidéo bien connue des réseaux sociaux : l’Hyperlapse. J’ai répondu au sujet par la couleur de l’ensemble de la DA, le beige, une couleur très douce et rarement utilisée. L’objectif était aussi de faire rayonner les 2 capitales de la Savoie et de la Haute-Savoie : Chambéry et Annecy, grâce à leurs monuments les plus emblématiques.",
